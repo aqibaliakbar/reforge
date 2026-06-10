@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #09090B;
+    --foreground: #FFFFFF;
+    --card: #111214;
+    --card-foreground: #FFFFFF;
+    --popover: #111214;
+    --popover-foreground: #FFFFFF;
+    --primary: #E53935;
+    --primary-foreground: #FFFFFF;
+    --secondary: #1A1B1E;
+    --secondary-foreground: #A1A1AA;
+    --muted: #1A1B1E;
+    --muted-foreground: #A1A1AA;
+    --accent: #1A1B1E;
+    --accent-foreground: #FFFFFF;
+    --destructive: #E53935;
+    --destructive-foreground: #FFFFFF;
+    --border: #202226;
+    --input: #1A1B1E;
+    --ring: #E53935;
+    --radius: 10px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    background: #09090B; 
+  }
+
+  body {
+    /* Transparent — AnimatedBackground canvas handles the fill */
+    background: transparent;
+    @apply text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: rgba(229, 57, 53, 0.25);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background: #202226;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a2d32;
+  }
+}
+
+
+@layer components {
+  .bg-vignette {
+    background:
+      radial-gradient(1200px 800px at 50% 0%, rgba(255,255,255,0.018), transparent 60%),
+      radial-gradient(900px 900px at 50% 100%, rgba(0,0,0,0.45), transparent 60%),
+      radial-gradient(700px 700px at 50% 50%, transparent 55%, rgba(0,0,0,0.3) 100%);
+  }
+
+  .bg-red-glow {
+    background: radial-gradient(ellipse 70% 50% at 50% -5%, rgba(229,57,53,0.055) 0%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #E53935 0%, #F44336 60%, #FF6B6B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Thin top-border highlight - Linear card style */
+  .card-highlight::before {
+    content: '';
+    position: absolute;
+    inset-x: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%);
+    border-radius: inherit;
+  }
+}
